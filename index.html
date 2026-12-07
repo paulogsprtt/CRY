@@ -1354,6 +1354,7 @@ a.com-card[href^="#/doc"]:hover .t-go svg{stroke:#fff}
     </div>
   </div>
 
+  <script src="insights/001.js"></script>
   <script>
 /* =========================================================
    VELARO GOVERNANCE HUB - app.js
@@ -1586,7 +1587,7 @@ const VELARO_DATA = {
       resumo: L("Regras e procedimentos de limites aplicáveis às operações da Velaro.", "Rules and procedures on limits applicable to Velaro's operations.", "适用于 Velaro 业务的限额规则与程序。") }
   ],
   comunicados: [
-    { num: "001", m: 0, status: "planejado", data: "", link: "", inv: null,
+    { num: "001", m: 0, status: "publicado", data: "2026-12-07", link: "", insight: "001", inv: null,
       tema: L("Lançamento institucional da função de Compliance", "Institutional launch of the Compliance function", "合规职能的正式发布"),
       desc: L("Apresentação da área de Compliance, cultura de integridade, responsabilidades e canais de comunicação.", "Introduction to the Compliance function, integrity culture, responsibilities and communication channels.", "介绍合规部门、诚信文化、职责分工及沟通渠道。") },
     { num: "002", m: 1, status: "planejado", data: "", link: "", inv: "T1",
@@ -1752,6 +1753,7 @@ function comCard(c) {
   const inner = `<div class="com-head"><span class="com-num">${esc(mesLabel(c.m))}</span><span class="com-date">${esc(dateTxt)}</span>${stBadgeCom(c.status)}${c.inv ? `<span class="tag">${esc(uf("invite", c.inv))}</span>` : ""}</div>
     <h3>${esc(T(c.tema))}</h3>
     <p>${esc(T(c.desc))}</p>`;
+  if (c.insight && c.status === "publicado") return `<a class="com-card st-${c.status}" href="#/comunicados/${esc(c.insight)}">${inner}</a>`;
   return url && c.status === "publicado"
     ? `<a class="com-card st-${c.status}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
     : `<a class="com-card st-${c.status}" href="#/comunicados">${inner}</a>`;
@@ -1914,6 +1916,24 @@ function pageComunicados() {
     <select id="fAno"><option value="">${esc(u("all"))}</option><option>2026</option><option>2027</option></select>
   </div>
   <div id="comList" class="com-list"></div>`;
+}
+// Newsletter editions use the global language selector and an isolated native component.
+function pageInsight(id) {
+  const c = D.comunicados.find(x => x.insight === id && x.status === "publicado");
+  const entry = (window.VELARO_INSIGHTS || {})[id];
+  if (!c || !entry) return pageNotFound();
+  return `${crumb([crumbHome(), {label:u("n_comunicados"),href:"#/comunicados"}, {label:"Compliance Insights " + id}])}<div id="insightReader"></div>`;
+}
+function mountInsight(id) {
+  const host = document.getElementById("insightReader");
+  const entry = (window.VELARO_INSIGHTS || {})[id];
+  if (!host || !entry || !entry.languages[LANG]) return;
+  const lang = entry.languages[LANG];
+  const shadow = host.attachShadow({mode:"open"});
+  const style = document.createElement("style"); style.textContent = entry.css;
+  const reader = document.createElement("div"); reader.className = "ci-outer"; reader.lang = lang.lang;
+  reader.innerHTML = lang.html;
+  shadow.append(style, reader);
 }
 function renderComList() {
   const st = (document.getElementById("fStatus") || {}).value || "";
@@ -2123,7 +2143,7 @@ function router() {
   }
   switch (route) {
     case "inicio": html = pageInicio(); break;
-    case "comunicados": html = pageComunicados(); break;
+    case "comunicados": html = hash.split("/")[1] ? pageInsight(hash.split("/")[1]) : pageComunicados(); break;
     case "treinamentos": html = pageTreinamentos(); break;
     case "compliance": html = pageBiblioteca("compliance"); break;
     case "pldftp": html = pageBiblioteca("pldftp"); break;
@@ -2139,12 +2159,14 @@ function router() {
   window.scrollTo(0, 0);
   content.focus({ preventScroll: true });
   closeSidebar();
+  if (route === "comunicados" && hash.split("/")[1]) mountInsight(hash.split("/")[1]);
   bindPageEvents(route);
 }
 
 function bindPageEvents(route) {
   if (route === "comunicados") {
     const s = document.getElementById("fStatus"), a = document.getElementById("fAno");
+    if (!s || !a) return;
     s.addEventListener("change", renderComList); a.addEventListener("change", renderComList);
     renderComList();
   }
@@ -2166,7 +2188,7 @@ function bindPageEvents(route) {
 /* ----------------- BUSCA GLOBAL ----------------- */
 function buildIndex() {
   const idx = [];
-  D.comunicados.forEach(c => idx.push({ tipo: u("typeCom"), titulo: T(c.tema), sub: mesLabel(c.m) + " . " + T(c.desc), text: [T(c.tema), T(c.desc), mesLabel(c.m), c.num, c.inv || ""].join(" "), href: "#/comunicados", icon: "comunicados" }));
+  D.comunicados.forEach(c => idx.push({ tipo: u("typeCom"), titulo: T(c.tema), sub: mesLabel(c.m) + " . " + T(c.desc), text: [T(c.tema), T(c.desc), mesLabel(c.m), c.num, c.inv || ""].join(" "), href: c.insight && c.status === "publicado" ? "#/comunicados/" + c.insight : "#/comunicados", icon: "comunicados" }));
   D.treinamentos.forEach(t => idx.push({ tipo: u("typeTrn"), titulo: t.id + ". " + T(t.titulo), sub: T(t.descricao), text: [t.id, T(t.titulo), T(t.descricao), T(t.itens).join(" "), t.nota ? T(t.nota) : "", mesLabel(t.m)].join(" "), href: "#/treinamentos", icon: "treinamentos" }));
   D.glossario.forEach(g => idx.push({ tipo: u("typeGloss"), titulo: T(g.t), sub: T(g.d).slice(0, 90) + (T(g.d).length > 90 ? "..." : ""), text: T(g.t) + " " + T(g.d), href: "#/glossario", icon: "glossario" }));
   [...D.marco.legislacao, ...D.marco.bcb, ...D.marco.obrigacoes].forEach(r => idx.push({ tipo: u("typeMarco"), titulo: T(r.ref), sub: T(r.desc), text: T(r.ref) + " " + T(r.desc), href: "#/marco-regulatorio", icon: "marco" }));
