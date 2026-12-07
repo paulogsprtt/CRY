@@ -1410,16 +1410,25 @@ a.com-card[href^="#/doc"]:hover .t-go svg{stroke:#fff}
 /* Compliance Insights — native policy-style reader, scoped to this route. */
 .content:has(> #insightReader){background:#fff}
 #insightReader{--bg:var(--bg-soft);--radius:16px;--radius-sm:7px;--radius-pill:999px;--radius-dark:20px;--panel:#0B1015;--warn-bg:#FFF8E6;--warn-border:#E6A817;--warn-text:#7A4F00;min-width:0}
-#insightReader .insight-title{margin-bottom:28px;padding-bottom:24px}
-#insightReader .insight-title h1{font-size:clamp(30px,3.4vw,44px);text-align:left;letter-spacing:-.025em;margin:14px 0 10px}
+#insightReader .insight-title{margin-bottom:28px;padding-bottom:24px;container-type:inline-size}
+#insightReader .insight-hero-row{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);align-items:stretch;gap:26px;margin-top:20px}
+#insightReader .insight-hero-main{min-width:0}
+#insightReader .insight-title h1{font-size:clamp(30px,4.2cqw,44px);text-align:left;letter-spacing:-.025em;margin:0;line-height:1.1;text-wrap:balance}
 #insightReader .insight-title h1 em{font-family:'Instrument Serif',Georgia,serif;color:var(--brand);font-weight:400;font-style:italic}
-#insightReader .insight-title p{text-align:left;font-size:16px;margin:0 0 14px}
+#insightReader .insight-hero-owner{color:var(--muted);font-size:13px;line-height:1.5;margin-top:20px}
+#insightReader .insight-hero-side{min-width:0;display:flex;align-items:center;border-left:1px solid var(--line);padding:4px 0 4px 24px}
+#insightReader .insight-title .insight-hero-sub{text-align:left;font-size:clamp(15px,2cqw,19px);line-height:1.45;margin:0;color:var(--muted);max-width:24ch;text-wrap:balance}
+@container(max-width:680px){#insightReader .insight-hero-row{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}#insightReader .insight-title h1{font-size:clamp(28px,6.5cqw,40px)}#insightReader .insight-hero-owner{margin-top:14px}#insightReader .insight-hero-side{border-left:0;padding:0}#insightReader .insight-title .insight-hero-sub{max-width:none;text-wrap:wrap}}
 #insightReader .insight-header-meta{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
 #insightReader .insight-header-meta .code-chip{font-size:11px}
+#insightReader .insight-read-time{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted)}
+#insightReader .insight-read-time svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #insightReader .insight-layout{grid-template-columns:minmax(0,1fr) 260px;gap:36px;align-items:start}
 #insightReader .insight-article{container-type:inline-size;min-width:0}
-#insightReader .insight-toc{position:sticky;top:calc(var(--topbar-h) + 22px);max-height:calc(100vh - var(--topbar-h) - 44px);overflow-y:auto}
-#insightReader .insight-toc .meta-card{position:static;box-shadow:none;background:var(--bg-sidebar);padding:18px}
+/* Keep the reader's sticky panel independent of page-entry transforms. */
+.content > #insightReader{animation:none;transform:none}
+#insightReader .insight-toc{position:static;align-self:stretch;min-width:0}
+#insightReader .insight-toc .meta-card{position:sticky;top:calc(var(--topbar-h) + 22px);max-height:calc(100vh - var(--topbar-h) - 44px);max-height:calc(100dvh - var(--topbar-h) - 44px);overflow-y:auto;overscroll-behavior:contain;box-shadow:none;background:var(--bg-sidebar);padding:18px}
 #insightReader .insight-toc-link{display:flex;align-items:baseline;gap:10px;text-align:left;width:100%;font:inherit;font-size:13px;color:var(--ink-2);background:transparent;border:0;border-radius:7px;padding:9px 7px;cursor:pointer;line-height:1.35}
 #insightReader .insight-toc-link span:first-child{font-family:var(--mono);font-size:10px;color:var(--muted);flex:none}
 #insightReader .insight-toc-link:hover,#insightReader .insight-toc-link[aria-current="location"]{background:var(--brand-100);color:var(--brand-700)}
@@ -1449,7 +1458,7 @@ a.com-card[href^="#/doc"]:hover .t-go svg{stroke:#fff}
 #insightReader .pillar-svg-connectors{max-width:100%}
 #insightReader .ci-channels>*,#insightReader .pillar-card,#insightReader .tl-col{min-width:0}
 #insightReader .tl-cols{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr)}
-@media(max-width:1180px){#insightReader .insight-layout{grid-template-columns:minmax(0,1fr);gap:24px}#insightReader .insight-toc{position:static;max-height:none;grid-row:1}#insightReader .insight-toc-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}}
+@media(max-width:1180px){#insightReader .insight-layout{grid-template-columns:minmax(0,1fr);gap:24px}#insightReader .insight-toc{grid-row:1}#insightReader .insight-toc .meta-card{position:static;max-height:none;overflow:visible;overscroll-behavior:auto}#insightReader .insight-toc-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}}
 @container(max-width:610px){#insightReader .pillar-cards-row,#insightReader .ci-penalty-grid,#insightReader .ci-channels,#insightReader .tl-cols{grid-template-columns:1fr}#insightReader .pillar-svg-connectors,#insightReader .tl-divider{display:none}#insightReader .tl-col-name,#insightReader .tl-col-desc{min-height:0}#insightReader .tl-col{padding:18px}#insightReader .ci-case,#insightReader .ci-next{padding:22px}#insightReader .ci-case .ci-penalty-card{padding:14px}}
 @media(max-width:540px){#insightReader .insight-toc-list{grid-template-columns:1fr}#insightReader .insight-title{margin-bottom:20px}#insightReader .ci-section .ci-body p{text-align:left}#insightReader .ci-footer-right p{text-align:left}}
 
@@ -2082,6 +2091,7 @@ function pageInsight(id) {
   if (!c || !entry) return pageNotFound();
   return `${crumb([crumbHome(), {label:u("n_comunicados"),href:"#/comunicados"}, {label:"Compliance Insights " + id}])}<div id="insightReader"></div>`;
 }
+let insightScrollController;
 function mountInsight(id) {
   const host = document.getElementById("insightReader");
   const entry = (window.VELARO_INSIGHTS || {})[id];
@@ -2095,10 +2105,17 @@ function mountInsight(id) {
   const classification = hero.querySelector(".ci-hero-foot-class").textContent;
   const date = hero.querySelector(".ci-hero-foot-date").textContent;
   const sections = [...original.querySelectorAll("article")];
+  // Estimate reading time from the article content, not the navigation or footer.
+  const readingText = sections.map(section => section.textContent).join(" ");
+  const hanCount = (readingText.match(/\p{Script=Han}/gu) || []).length;
+  const wordCount = (readingText.replace(/\p{Script=Han}/gu, " ").match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu) || []).length;
+  const readMinutes = Math.max(1, Math.round(wordCount / 220 + hanCount / 350));
+  const readingLabel = ({pt: `${readMinutes} min de leitura`, en: `${readMinutes} min read`, zh: `预计阅读 ${readMinutes} 分钟`})[LANG];
+  const clockIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   const title = hero.querySelector("h1");
   const footer = original.querySelector(".ci-footer");
   host.lang = lang.lang;
-  host.innerHTML = `<header class="doc-title-block insight-title"><div class="insight-header-meta"><span class="code-chip">COMPLIANCE INSIGHTS / ${esc(id)}</span><span>${esc(date)}</span></div><h1>${title.innerHTML}</h1><p class="muted">${esc(hero.querySelector(".ci-hero-sub").textContent)}</p><div class="insight-header-meta"><span>${esc(({pt:"Diretoria de Compliance, PLD/FTP e Regulatório",en:"Compliance, AML/CFT & Regulatory Affairs Division",zh:"合规、反洗钱及监管事务部"})[LANG])}</span></div></header><div class="doc-layout insight-layout"><div class="doc-main insight-article"></div><aside class="insight-toc"><div class="meta-card"><h4>${esc(toc.querySelector(".ci-toc-title").textContent)}</h4><nav class="insight-toc-list" aria-label="${esc(toc.querySelector(".ci-toc-title").textContent)}"></nav><div class="insight-toc-meta">${esc(classification)}</div></div></aside></div>`;
+  host.innerHTML = `<header class="doc-title-block insight-title"><div class="insight-header-meta"><span class="code-chip">COMPLIANCE INSIGHTS / ${esc(id)}</span><span>${esc(date)}</span><span class="insight-read-time">${clockIcon}<span>${esc(readingLabel)}</span></span></div><div class="insight-hero-row"><div class="insight-hero-main"><h1>${title.innerHTML}</h1><div class="insight-hero-owner">${esc(({pt:"Diretoria de Compliance, PLD/FTP e Regulatório",en:"Compliance, AML/CFT & Regulatory Affairs Division",zh:"合规、反洗钱及监管事务部"})[LANG])}</div></div><div class="insight-hero-side"><p class="insight-hero-sub">${esc(hero.querySelector(".ci-hero-sub").textContent)}</p></div></div></header><div class="doc-layout insight-layout"><div class="doc-main insight-article"></div><aside class="insight-toc"><div class="meta-card"><h4>${esc(toc.querySelector(".ci-toc-title").textContent)}</h4><nav class="insight-toc-list" aria-label="${esc(toc.querySelector(".ci-toc-title").textContent)}"></nav><div class="insight-toc-meta">${esc(classification)}</div></div></aside></div>`;
   const article = host.querySelector(".insight-article");
   const nav = host.querySelector(".insight-toc-list");
   const tocItems = [...toc.querySelectorAll(".ci-toc-item")];
@@ -2121,7 +2138,41 @@ function mountInsight(id) {
     });
   });
   if (footer) article.append(footer);
-  if (nav.firstElementChild) nav.firstElementChild.setAttribute("aria-current","location");
+  // Follow the section currently being read, including ordinary manual scrolling.
+  const links = [...nav.querySelectorAll(".insight-toc-link")];
+  const panel = host.querySelector(".insight-toc .meta-card");
+  insightScrollController?.abort();
+  insightScrollController = new AbortController();
+  const signal = insightScrollController.signal;
+  let queued = false;
+  function syncReadingSection() {
+    queued = false;
+    if (signal.aborted || !host.isConnected || !sections.length) return;
+    const header = document.querySelector(".topbar");
+    const threshold = (header?.getBoundingClientRect().bottom || 0) + 100;
+    let active = 0;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= threshold) active = i;
+      else break;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    const selected = links[active];
+    if (selected && panel && getComputedStyle(panel).position === "sticky") {
+      const box = panel.getBoundingClientRect(), item = selected.getBoundingClientRect();
+      if (item.top < box.top + 12) panel.scrollTop += item.top - box.top - 12;
+      else if (item.bottom > box.bottom - 12) panel.scrollTop += item.bottom - box.bottom + 12;
+    }
+  }
+  function requestReadingSync() {
+    if (!queued) { queued = true; requestAnimationFrame(syncReadingSection); }
+  }
+  window.addEventListener("scroll", requestReadingSync, {passive:true, signal});
+  window.addEventListener("resize", requestReadingSync, {passive:true, signal});
+  requestReadingSync();
 }
 function renderComList() {
   const st = (document.getElementById("fStatus") || {}).value || "";
@@ -2317,6 +2368,7 @@ function pageNotFound() {
 
 /* ----------------- ROUTER ----------------- */
 function router() {
+  insightScrollController?.abort();
   fecharDev();
   const hash = location.hash.replace(/^#\/?/, "") || "inicio";
   const route = hash.split("/")[0];
